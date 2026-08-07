@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/30806930/README.md)
+[README.md](https://github.com/user-attachments/files/30807872/README.md)
 <div align="center">
 
 <img src="assets/empire_metrics_icon.png" alt="Empire Metrics" width="120">
@@ -101,6 +101,27 @@ El sistema propone roles diferenciados:
 - **Pick alternativo:** amplía la variedad militar o de estilo.
 
 También presenta una matriz de cobertura para comparar el score de cada civilización en los mapas elegidos.
+
+## Fuente y adquisición de los datos
+
+Los datos se obtuvieron mediante la **API pública de AoEStats**, consultando el índice de volcados semanales disponible en:
+
+```text
+https://aoestats.io/api/db_dumps
+```
+
+El proceso de adquisición siguió estos pasos:
+
+1. consultar el catálogo de volcados disponibles;
+2. descartar semanas sin partidas o jugadores registrados;
+3. verificar que existieran enlaces válidos para los archivos de partidas y jugadores;
+4. ordenar los periodos del más reciente al más antiguo;
+5. seleccionar las **20 semanas más recientes con datos válidos**;
+6. descargar y consolidar los archivos semanales para construir el conjunto maestro.
+
+Esta estrategia permitió trabajar con una fuente distinta de Kaggle, conservar la trazabilidad temporal de los datos y automatizar la selección de periodos válidos.
+
+> **Nota de reproducibilidad:** la API es una fuente dinámica. Al ejecutar nuevamente el proceso, las 20 semanas más recientes pueden diferir de las utilizadas en este proyecto. Por ello, el análisis final conserva las fechas exactas del periodo estudiado: **2025-09-21 a 2026-01-25**.
 
 ## Datos
 
